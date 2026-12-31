@@ -36,12 +36,14 @@ was created by `run.sh` alone.
 - Module-level `log = logging.getLogger(__name__)`.
 - Locations come from `Paths` (XDG). Do not hardcode home directories.
 - Every `Settings` field must survive a load/save round trip.
+- Keep `Settings` writes atomic (temp file, then replace).
 - Raise specific exceptions in core; catch them specifically in CLI/UI.
 
 ## Safety rules (read before touching linker or installer)
 
 - Never test `link`, `unlink` or `cleanup` against a real game install.
   Use temporary directories and a temporary `Paths`.
+- Link strategies: symlink (default), hardlink, copy.
 - Journal every link in `links.json` before creating it.
 - Never overwrite a real game file; park it as `.GLR` or report it.
 - Never follow directory symlinks in recursive walks.
